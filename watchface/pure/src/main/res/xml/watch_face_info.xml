@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFaceInfo>
+    <Preview value="@drawable/preview" />
+    <!-- Editable because every value slot can be reassigned by the user. -->
+    <Editable value="true" />
+    <MultipleInstancesAllowed value="false" />
+</WatchFaceInfo>

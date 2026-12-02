@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.hardware.type.watch" />
+
+    <!-- hasCode must be false: a Watch Face Format bundle may not contain code. -->
+    <application
+        android:label="@string/watch_face_name"
+        android:hasCode="false">
+
+        <meta-data
+            android:name="com.google.android.wearable.standalone"
+            android:value="true" />
+
+        <!-- Watch Face Format version. Deliberately 1: that is the lowest version
+             that renders this face (validated with the WFF validator) and it runs
+             on every Wear OS from 4 (API 33) up to 6+, so the face is listed on
+             any watch. Never raise this above what the XML actually needs. -->
+        <property
+            android:name="com.google.wear.watchface.format.version"
+            android:value="1" />
+
+        <property
+            android:name="com.google.wear.watchface.format.publisher"
+            android:value="JugglucoNG-1.0" />
+
+        <meta-data
+            android:name="com.google.android.wearable.watchface.preview"
+            android:resource="@drawable/preview" />
+    </application>
+</manifest>
