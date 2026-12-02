@@ -14,7 +14,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "tk.gluodata.watchface.pure"
+        applicationId = "tk.glucodata.watchface.pure"
         // Watch Face Format version 1 needs Wear OS 4 (API 33). Keeping the
         // floor this low is what makes the face show up on Wear OS 5.x too:
         // a higher minSdk makes the package install as a plain app at best, or
