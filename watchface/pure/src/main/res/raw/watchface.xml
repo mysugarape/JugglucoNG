@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Juggluco Pure - Watch Face Format version 4 (Wear OS 6 / API 36).
+
+    The face is intentionally code free: every value comes from a complication
+    slot, which the user fills from the watch face editor. The glucose values,
+    trend arrow and chart data are supplied by the JugglucoNG complication data
+    sources that ship with the Wear OS app.
+
+    Slots:
+      1  glucose value   (short text / ranged value)  large, centre
+      2  trend arrow     (mono / small image)
+      3  second value    (short text)
+      4  date            (short text, defaults to the day-and-date source)
+      5  battery         (short text, defaults to the watch battery source)
+-->
+<WatchFace width="450" height="450">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+    <Metadata key="PREVIEW_TIME" value="10:09:00"/>
+
+    <Scene backgroundColor="#ff000000">
+
+        <!-- Clock -->
+        <DigitalClock x="0" y="0" width="450" height="450">
+            <TimeText format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER"
+                x="0" y="46" width="450" height="70">
+                <Font family="SYNC_TO_DEVICE" size="54" weight="NORMAL" slant="NORMAL" color="#ffffffff"/>
+            </TimeText>
+        </DigitalClock>
+
+        <!-- Date -->
+        <ComplicationSlot x="95" y="116" width="260" height="36"
+            slotId="4" displayName="slot_date_label"
+            supportedTypes="SHORT_TEXT">
+            <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE"
+                defaultSystemProviderType="SHORT_TEXT"/>
+            <BoundingRoundBox x="95" y="116" width="260" height="36" cornerRadius="18"/>
+            <Complication type="SHORT_TEXT">
+                <PartText x="95" y="116" width="260" height="36">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="24" color="#ff9e9e9e">
+                            <Template>%s
+                                <Parameter expression="[COMPLICATION.TEXT]"/>
+                            </Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- Glucose value, the hero element -->
+        <ComplicationSlot x="35" y="160" width="380" height="126"
+            slotId="1" displayName="slot_glucose_label"
+            supportedTypes="SHORT_TEXT RANGED_VALUE">
+            <BoundingRoundBox x="35" y="160" width="380" height="126" cornerRadius="24"/>
+            <Complication type="SHORT_TEXT">
+                <PartText x="35" y="160" width="380" height="126">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="96" weight="NORMAL" slant="NORMAL" color="#ffffffff">
+                            <Template>%s
+                                <Parameter expression="[COMPLICATION.TEXT]"/>
+                            </Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+            <Complication type="RANGED_VALUE">
+                <PartText x="35" y="160" width="380" height="126">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="96" weight="NORMAL" slant="NORMAL" color="#ffffffff">
+                            <Template>%s
+                                <Parameter expression="[COMPLICATION.RANGED_VALUE]"/>
+                            </Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- Trend arrow -->
+        <ComplicationSlot x="165" y="292" width="120" height="76"
+            slotId="2" displayName="slot_trend_label"
+            supportedTypes="MONOCHROMATIC_IMAGE SMALL_IMAGE">
+            <BoundingRoundBox x="165" y="292" width="120" height="76" cornerRadius="20"/>
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Complication type="MONOCHROMATIC_IMAGE">
+                <PartImage x="187" y="292" width="76" height="76">
+                    <Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/>
+                </PartImage>
+            </Complication>
+            <Complication type="SMALL_IMAGE">
+                <PartImage x="187" y="292" width="76" height="76">
+                    <Image resource="[COMPLICATION.SMALL_IMAGE]"/>
+                </PartImage>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- Second value, e.g. the delta or a second sensor -->
+        <ComplicationSlot x="40" y="376" width="170" height="40"
+            slotId="3" displayName="slot_secondary_label"
+            supportedTypes="SHORT_TEXT">
+            <BoundingRoundBox x="40" y="376" width="170" height="40" cornerRadius="20"/>
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Complication type="SHORT_TEXT">
+                <PartText x="40" y="376" width="170" height="40">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="26" color="#ffbdbdbd">
+                            <Template>%s
+                                <Parameter expression="[COMPLICATION.TEXT]"/>
+                            </Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+        </ComplicationSlot>
+
+        <!-- Battery -->
+        <ComplicationSlot x="240" y="376" width="170" height="40"
+            slotId="5" displayName="slot_battery_label"
+            supportedTypes="SHORT_TEXT">
+            <DefaultProviderPolicy defaultSystemProvider="WATCH_BATTERY"
+                defaultSystemProviderType="SHORT_TEXT"/>
+            <BoundingRoundBox x="240" y="376" width="170" height="40" cornerRadius="20"/>
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Complication type="SHORT_TEXT">
+                <PartText x="240" y="376" width="170" height="40">
+                    <Text align="CENTER" ellipsis="TRUE">
+                        <Font family="SYNC_TO_DEVICE" size="26" color="#ffbdbdbd">
+                            <Template>%s
+                                <Parameter expression="[COMPLICATION.TEXT]"/>
+                            </Template>
+                        </Font>
+                    </Text>
+                </PartText>
+            </Complication>
+        </ComplicationSlot>
+
+    </Scene>
+</WatchFace>

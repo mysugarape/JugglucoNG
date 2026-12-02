@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Juggluco Rein</string>
+    <string name="slot_glucose_label">Glukosewert</string>
+    <string name="slot_trend_label">Trendpfeil</string>
+    <string name="slot_secondary_label">Zweiter Wert</string>
+    <string name="slot_date_label">Datum</string>
+    <string name="slot_battery_label">Akku</string>
+</resources>

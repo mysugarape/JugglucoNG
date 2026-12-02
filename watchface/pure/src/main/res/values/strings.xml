@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="watch_face_name">Juggluco Pure</string>
+    <string name="slot_glucose_label">Glucose value</string>
+    <string name="slot_trend_label">Trend arrow</string>
+    <string name="slot_secondary_label">Second value</string>
+    <string name="slot_date_label">Date</string>
+    <string name="slot_battery_label">Battery</string>
+</resources>
