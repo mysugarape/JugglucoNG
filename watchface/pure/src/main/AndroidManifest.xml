@@ -12,10 +12,13 @@
             android:name="com.google.android.wearable.standalone"
             android:value="true" />
 
-        <!-- Watch Face Format version. 4 == Wear OS 6 / API 36. -->
+        <!-- Watch Face Format version. Deliberately 1: that is the lowest version
+             that renders this face (validated with the WFF validator) and it runs
+             on every Wear OS from 4 (API 33) up to 6+, so the face is listed on
+             any watch. Never raise this above what the XML actually needs. -->
         <property
             android:name="com.google.wear.watchface.format.version"
-            android:value="4" />
+            android:value="1" />
 
         <property
             android:name="com.google.wear.watchface.format.publisher"

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Juggluco Pure - Watch Face Format version 4 (Wear OS 6 / API 36).
+    Juggluco Pure - Watch Face Format, valid from version 1 (Wear OS 4 / API 33).
 
     The face is intentionally code free: every value comes from a complication
     slot, which the user fills from the watch face editor. The glucose values,
